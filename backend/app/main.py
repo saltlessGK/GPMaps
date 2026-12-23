@@ -6,6 +6,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from app.auth import router as auth_router
+from app.conflicts import router as conflicts_router
 from app.database import Base, engine
 
 ALLOWED_ORIGINS = os.getenv(
@@ -33,3 +34,4 @@ async def check_origin(request: Request, call_next):
 
 
 app.include_router(auth_router)
+app.include_router(conflicts_router)
