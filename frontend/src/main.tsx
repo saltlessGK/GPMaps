@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
 import './index.css'
+import 'maplibre-gl/dist/maplibre-gl.css';
 import WorldMapPage from './pages/WorldMapPage'
 
 const queryClient = new QueryClient()
