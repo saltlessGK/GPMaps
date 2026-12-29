@@ -1,0 +1,20 @@
+link_id,from_event_id,to_event_id,link_type,conflict,reason
+L01,RU-UA-01,RU-UA-02,related,Russia-Ukraine,Both in the same week of March 2022 during the first month of the full-scale invasion
+L02,RU-UA-02,RU-UA-03,related,Russia-Ukraine,Both in the same week of March 2022 during the first month of the full-scale invasion
+L03,RU-UA-01,RU-UA-03,related,Russia-Ukraine,Missile strikes on Ukrainian military facilities five days apart
+L04,RU-UA-03,RU-UA-08,related,Russia-Ukraine,Both missile strikes on Ukrainian military facilities (barracks and a military institute)
+L05,RU-UA-04,RU-UA-06,related,Russia-Ukraine,Both 2023 strikes on civilian sites with high civilian deaths (residential building and cafe)
+L06,RU-UA-04,RU-UA-10,related,Russia-Ukraine,Both strikes on residential buildings in Ukrainian cities
+L07,RU-UA-09,RU-UA-10,related,Russia-Ukraine,Both 2025 strikes on Ukrainian city centres or residential areas with civilian deaths
+L08,RU-UA-05,RU-UA-07,related,Russia-Ukraine,Both strikes attributed to Ukrainian forces in Russian-occupied territory
+L09,MM-01,MM-03,related,Myanmar,Both armed clashes between People's Defence Force fighters and Myanmar military forces
+L10,MM-02,MM-05,related,Myanmar,Both killings of civilians attributed to Myanmar military forces
+L11,MM-04,MM-08,related,Myanmar,Both military airstrikes on areas held by ethnic armed organisations (Kachin and Ta'ang)
+L12,MM-07,MM-08,related,Myanmar,Both military airstrikes with civilian deaths one month apart in late 2024
+L13,MM-04,MM-09,related,Myanmar,Both military airstrikes on civilian gatherings or sites (a public event and a school)
+L14,MM-09,MM-10,related,Myanmar,Both 2025 military airstrikes on villages in Karen National Union areas
+L15,NK-03,NK-04,related,Nagorno-Karabakh 2020,Shelling of towns on consecutive days (30 Sep and 1 Oct 2020)
+L16,NK-05,NK-10,related,Nagorno-Karabakh 2020,Both shelling of Stepanakert (Khankendi)
+L17,NK-07,NK-09,related,Nagorno-Karabakh 2020,Both missile strikes on towns in Azerbaijan that Azerbaijani officials attributed to Armenian forces
+L18,NK-08,NK-09,related,Nagorno-Karabakh 2020,Same area (Barda district) on consecutive days (27 and 28 Oct 2020)
+L19,NK-01,NK-06,related,Nagorno-Karabakh 2020,Both shelling in Azerbaijani districts that Azerbaijani officials attributed to Armenian forces
