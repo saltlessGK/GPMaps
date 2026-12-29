@@ -47,6 +47,17 @@ export default function WorldMap() {
 
       const layers = map.getStyle().layers.filter((l) => 'source-layer' in l && l['source-layer'] === 'boundary');
       console.table(layers.map((l) => ({ id: l.id, type: l.type, filter: JSON.stringify(l.filter) })));
+
+      map.addSource('events', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+      map.addLayer({
+        id: 'events-circles',
+        type: 'circle',
+        source: 'events',
+        paint: { 'circle-radius': 6, 'circle-color': '#c53030', 'circle-stroke-width': 1, 'circle-stroke-color': '#fff' },
+      });
+      
+      loadEvents(map);
+      map.on('moveend', () => loadEvents(map));
     });
 
     return () => {
@@ -56,4 +67,12 @@ export default function WorldMap() {
   }, []);
 
   return <div ref={containerRef} style={{ width: '100%', height: '100vh' }} />;
+}
+
+async function loadEvents(map: maplibregl.Map) {
+  const b = map.getBounds();
+  const bbox = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].join(',');
+  const res = await fetch(`/api/v1/spike/events?bbox=${bbox}`);
+  const data = await res.json();
+  (map.getSource('events') as maplibregl.GeoJSONSource).setData(data);
 }
