@@ -16,22 +16,30 @@ const TABS: { status: Status; name: string }[] = [
   { status: 'rejected', name: 'Rejected' },
 ]
 
+type DecisionProps = { report: QueueReport; onMoved: (status: Status) => void }
+
 // The reason and the buttons under a report that still needs a decision.
-function DecisionForm({ report }: { report: QueueReport }) {
+function DecisionForm({ report, onMoved }: DecisionProps) {
   const [reason, setReason] = useState('')
   const [eventId, setEventId] = useState('')
   const { data: events = [] } = useConflictEvents(report.conflict_id)
   const decide = useDecide()
   const ready = reason.trim().length >= 5 && !decide.isPending
 
-  const move = (status: Status) =>
-    decide.mutate({
-      id: report.id,
-      expected_status: report.status, // refused if another moderator was faster
-      status,
-      reason,
-      event_id: status === 'verified' && eventId ? eventId : undefined,
-    })
+    const move = async (status: Status) => {
+    try {
+      await decide.mutateAsync({
+        id: report.id,
+        expected_status: report.status, // refused if another moderator was faster
+        status,
+        reason,
+        event_id: status === 'verified' && eventId ? eventId : undefined,
+      })
+      onMoved(status) // open the tab the report is in now
+    } catch {
+      // The message is shown under the form through decide.error.
+    }
+  }
 
   return (
     <div className="stack decision">
@@ -107,7 +115,7 @@ function ReviewQueue() {
         {reports?.map((report) => (
           <ReportCard key={report.id} report={report} history={report.history}>
             <p className="quiet">Sent by {report.reporter}</p>
-            {open && <DecisionForm report={report} />}
+            {open && <DecisionForm report={report} onMoved={setStatus} />}
           </ReportCard>
         ))}
       </ul>
