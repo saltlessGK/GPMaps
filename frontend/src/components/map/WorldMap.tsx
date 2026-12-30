@@ -25,7 +25,7 @@ export default function WorldMap() {
     mapRef.current = map;
 
     map.on('load', () => {
-      map.addSource('countries', { type: 'geojson', data: '/data/countries.geojson' });
+      map.addSource('countries', { type: 'geojson', data: '/data/ne_50m_admin_0_countries.geojson' });
 
       map.addLayer({
         id: 'countries-outline',
@@ -44,9 +44,6 @@ export default function WorldMap() {
           'fill-opacity': ['case', ['boolean', ['feature-state', 'hover'], false], 0.25, 0],
         },
       });
-
-      const layers = map.getStyle().layers.filter((l) => 'source-layer' in l && l['source-layer'] === 'boundary');
-      console.table(layers.map((l) => ({ id: l.id, type: l.type, filter: JSON.stringify(l.filter) })));
 
       map.addSource('events', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({
