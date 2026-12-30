@@ -1,0 +1,190 @@
+/* Navigation bar on top of the map, and the login and registration pages. */
+.navbar,
+.auth-page {
+  --sea: #062033;
+  --line: #2c5f7c;
+  --ice: #a9e8ff;
+  --soft: #a3bfce;
+  --event: #ff8a3d;
+  color-scheme: dark;
+  color: var(--soft);
+  background: var(--sea);
+  font-family: Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif;
+}
+
+.navbar a,
+.auth-page a {
+  color: var(--ice);
+}
+
+.navbar :focus-visible,
+.auth-page :focus-visible {
+  outline: 2px solid var(--event);
+  outline-offset: 2px;
+}
+
+/* ---------- Navigation bar ---------- */
+.navbar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 16px;
+  font-size: 16px;
+  border: 1px solid var(--line);
+}
+
+.navbar a {
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+.navbar button {
+  padding: 4px 10px;
+  font: inherit;
+  color: var(--ice);
+  background: none;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+/* ---------- Page: form on the left, globe running off the right edge ---------- */
+.auth-page {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding: 88px clamp(20px, 8vw, 140px) 40px;
+  overflow: hidden;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.globe {
+  position: absolute;
+  top: 50%;
+  right: -12vh;
+  width: min(108vh, 66vw);
+  transform: translateY(-50%);
+}
+
+.globe canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.globe p {
+  position: absolute;
+  bottom: 7%;
+  left: 0;
+  max-width: 130px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* ---------- Form ---------- */
+.auth-form {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  max-width: 370px;
+  font-size: 17px;
+}
+
+.auth-form h1 {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(40px, 5vw, 60px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 7px;
+  color: #fff;
+}
+
+.auth-form small {
+  color: var(--soft);
+}
+
+.auth-form input {
+  padding: 12px 14px;
+  font: inherit;
+  color: #fff;
+  background: rgb(4 22 36 / 0.85);
+  border: 1px solid #5d8ba5;
+  border-radius: 0;
+}
+
+/* Chrome paints saved emails in its own colour; keep ours. */
+.auth-form input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  box-shadow: inset 0 0 0 100px #0b2c44;
+}
+
+.auth-form button {
+  padding: 14px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--sea);
+  background: var(--ice);
+  border: 0;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 100% 62%, calc(100% - 18px) 100%, 0 100%);
+}
+
+.auth-form button:hover {
+  background: #fff;
+}
+
+.auth-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* The cut corner hides the outline, so the button shows focus with colour. */
+.auth-form button:focus-visible {
+  background: var(--event);
+}
+
+.auth-error {
+  padding-left: 12px;
+  color: #ffb3a7;
+  border-left: 3px solid #ff6b57;
+}
+
+@media (max-width: 800px) {
+  .auth-page {
+    align-items: flex-start;
+  }
+
+  .globe {
+    top: auto;
+    right: -25vw;
+    bottom: -45vw;
+    width: 130vw;
+    transform: none;
+    opacity: 0.45;
+  }
+
+  .globe p {
+    display: none;
+  }
+}
