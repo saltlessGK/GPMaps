@@ -25,7 +25,7 @@ export default function WorldMap() {
     mapRef.current = map;
 
     map.on('load', () => {
-      map.addSource('countries', { type: 'geojson', data: '/data/countries.geojson' });
+      map.addSource('countries', { type: 'geojson', data: '/data/ne_50m_admin_0_countries.geojson' });
 
       map.addLayer({
         id: 'countries-outline',
