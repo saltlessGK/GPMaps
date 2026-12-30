@@ -45,9 +45,6 @@ export default function WorldMap() {
         },
       });
 
-      const layers = map.getStyle().layers.filter((l) => 'source-layer' in l && l['source-layer'] === 'boundary');
-      console.table(layers.map((l) => ({ id: l.id, type: l.type, filter: JSON.stringify(l.filter) })));
-
       map.addSource('events', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
       map.addLayer({
         id: 'events-circles',
